@@ -43,21 +43,6 @@ app.use((req, res, next) => {
 // Global Error Handler (Must be last)
 app.use(errorHandler);
 
-// Start Server
-// const startServer = async () => {
-//     try {
-//         await connectDB();
-
-//         app.listen(PORT, () => {
-//             console.log(`Server running on port ${PORT}`);
-//         });
-
-//     } catch (err) {
-//         console.log("Server startup failed:", err.message);
-//         process.exit(1);
-//     }
-// };
-
 // startServer();
 
 dbConnection();
