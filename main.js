@@ -2,7 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 
-const connectDB = require("./config/dbConnection.config");
+const dbConnection = require("./config/dbConnection.config");
 const PORT = require("./config/server.config");
 
 const productRoutes = require("./routes/products.route");
@@ -44,18 +44,23 @@ app.use((req, res, next) => {
 app.use(errorHandler);
 
 // Start Server
-const startServer = async () => {
-    try {
-        await connectDB();
+// const startServer = async () => {
+//     try {
+//         await connectDB();
 
-        app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
-        });
+//         app.listen(PORT, () => {
+//             console.log(`Server running on port ${PORT}`);
+//         });
 
-    } catch (err) {
-        console.log("Server startup failed:", err.message);
-        process.exit(1);
-    }
-};
+//     } catch (err) {
+//         console.log("Server startup failed:", err.message);
+//         process.exit(1);
+//     }
+// };
 
-startServer();
+// startServer();
+
+dbConnection();
+app.listen(PORT, () => {
+    console.log(`Server running on ${PORT}`);
+});
